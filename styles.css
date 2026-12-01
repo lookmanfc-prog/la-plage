@@ -1973,7 +1973,13 @@ body { background: #0B3A5C; }
   background: radial-gradient(50% 50% at 50% 60%, rgba(4, 30, 52, .45), rgba(4, 30, 52, 0));
 }
 .drift--hero .glass { flex: 0 1 300px; min-width: 0; padding: 0 clamp(10px, 1.6vw, 26px); }
-.drift--hero .glass + .glass { border-left: 1px solid rgba(255, 255, 255, .32); }   /* the thin line between pieces */
+.drift--hero .drift__row.glass-row { padding-top: clamp(14px, 2.6vh, 28px); padding-bottom: clamp(14px, 2.6vh, 28px); }
+/* a thin horizontal line above and below the pieces, fading out at both ends (drawn as the row's background,
+   so it stays in place while the row is swiped on phones) */
+.drift--hero .drift__row.glass-row {
+  --rule: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .55) 15%, rgba(255, 255, 255, .55) 85%, rgba(255, 255, 255, 0));
+  background: var(--rule) top / 100% 1px no-repeat, var(--rule) bottom / 100% 1px no-repeat;
+}
 .drift--hero .glass__bob { translate: none; rotate: none; }
 .drift--hero .glass__frame {
   aspect-ratio: 10 / 9; height: auto; max-height: 30vh; padding: 0;
@@ -2000,7 +2006,7 @@ body { background: #0B3A5C; }
   .drift--hero .drift__row.glass-row { align-items: center; }
   .drift--hero .drift__row.glass-row {
     justify-content: flex-start; width: 100%;
-    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 20px; padding: 0 20px;
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 20px; padding-left: 20px; padding-right: 20px;
     scrollbar-width: none; -webkit-overflow-scrolling: touch;
   }
   .drift--hero .drift__row.glass-row::-webkit-scrollbar { display: none; }
