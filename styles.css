@@ -1952,29 +1952,63 @@ body { background: #0B3A5C; }
 
 .row[data-line="manta"] .row__name { font-family: "Playfair Display", var(--serif); font-style: italic; }
 
-/* One opening screen: a smaller logo and the tagline, then the featured pieces in glass on the water */
-.hero__content { padding-top: calc(var(--nav-h) + 1vh); padding-bottom: 4vh; }
-.hero .logo3d { --w: clamp(90px, min(11vw, 17vh), 200px); }
-.hero .logo3d__word { font-size: clamp(26px, 3.4vw, 56px); }
-.hero__label { margin-top: clamp(8px, 1.6vh, 18px); }
-.hero__title { margin-top: 6px; }
-.drift--hero { padding: clamp(16px, 3vh, 36px) 0 0; width: 100%; text-shadow: none; }
-.drift--hero .drift__row.glass-row { width: min(calc(var(--n, 5) * 230px), 1200px, calc(100% - 2 * var(--gutter))); padding-bottom: 0; }
-.drift--hero .glass__name { margin-top: calc(10px + 16%); }
-.hero .hero__cta { margin-top: clamp(14px, 2.4vh, 26px); }
-/* the veil melts into the page lower down, so the pieces stay on the water */
+/* One opening screen: a small logo and the tagline, then the featured pieces standing on the water,
+   divided by thin lines (no boxes). The pieces are sized by the screen's height, so it all fits. */
+.hero { height: 100vh; height: 100svh; min-height: 520px; }
+.hero__content { height: 100%; padding-top: calc(var(--nav-h) + 1vh); padding-bottom: 3vh; }
+.hero .logo3d { --w: clamp(70px, min(9vw, 13vh), 170px); }
+.hero .logo3d__word { font-size: clamp(22px, min(3vw, 5vh), 52px); }
+.hero__label { margin-top: clamp(6px, 1.2vh, 14px); }
+.hero__title { margin-top: 4px; font-size: clamp(18px, min(2vw, 3.4vh), 30px); }
+.drift--hero { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; padding: 2vh 0 0; width: 100%; text-shadow: 0 1px 3px rgba(4, 30, 52, .55), 0 0 16px rgba(4, 30, 52, .5); }
+.drift--hero .drift__row.glass-row {
+  display: flex; justify-content: center; gap: 0; margin: 0 auto; padding: 0;
+  width: min(100%, 1700px); overflow: visible;
+}
+.hero .hero__content:has(.drift--hero) { max-width: 1760px; }
+/* a soft shade on the water behind the pieces (no edges), so names stay readable over the sun's glare */
+.drift--hero { position: relative; }
+.drift--hero::before {
+  content: ""; position: absolute; left: -5%; right: -5%; top: 15%; bottom: -5%; z-index: -1; pointer-events: none;
+  background: radial-gradient(50% 50% at 50% 60%, rgba(4, 30, 52, .45), rgba(4, 30, 52, 0));
+}
+.drift--hero .glass { flex: 0 1 300px; min-width: 0; padding: 0 clamp(10px, 1.6vw, 26px); }
+.drift--hero .glass + .glass { border-left: 1px solid rgba(255, 255, 255, .32); }   /* the thin line between pieces */
+.drift--hero .glass__bob { translate: none; rotate: none; }
+.drift--hero .glass__frame {
+  aspect-ratio: 10 / 9; height: auto; max-height: 30vh; padding: 0;
+  background: none; border: 0; border-radius: 0; box-shadow: none;
+  -webkit-backdrop-filter: none; backdrop-filter: none; overflow: visible;
+}
+.drift--hero .glass__frame::after { content: none; }
+.drift--hero .glass__frame img { filter: drop-shadow(0 16px 18px rgba(2, 20, 36, .4)); }
+.drift--hero .glass__reflection { display: none; }
+.drift--hero .glass__name { margin-top: clamp(8px, 1.6vh, 16px); padding: 0; font-size: clamp(14px, min(1.2vw, 2.2vh), 17px); }
+.drift--hero .glass__price { padding: 0; margin-top: 4px; }
+.drift--hero .glass__name, .drift--hero .glass__price { text-shadow: 0 1px 2px rgba(4, 30, 52, .8), 0 0 10px rgba(4, 30, 52, .85), 0 0 22px rgba(4, 30, 52, .6); }
+.drift--hero .glass__name::before, .drift--hero .glass__price::before { content: none; }
+.hero .hero__cta { margin-top: clamp(10px, 2vh, 24px); margin-bottom: 2vh; text-shadow: 0 1px 3px rgba(4, 30, 52, .6), 0 0 14px rgba(4, 30, 52, .5); }
+@media (max-height: 640px) and (min-width: 901px) { .drift--hero .glass__frame { max-height: 26vh; } }
+/* the veil melts into the page only at the very bottom, so the pieces stay on the water */
 .hero__veil { background:
   radial-gradient(60% 40% at 50% 22%, rgba(4, 30, 52, .3), rgba(4, 30, 52, 0) 72%),
   linear-gradient(180deg, rgba(4, 30, 52, .35) 0, rgba(4, 30, 52, 0) 160px),
-  linear-gradient(180deg, rgba(255, 255, 255, 0) calc(100% - 9vh), rgba(255, 255, 255, .55) calc(100% - 3vh), #fff 100%); }
+  linear-gradient(180deg, rgba(255, 255, 255, 0) calc(100% - 3vh), rgba(255, 255, 255, .6) calc(100% - 1vh), #fff 100%); }
+/* phones and tablets: one swipeable row, with the next pieces peeking in at the edge */
 @media (max-width: 900px) {
-  .drift--hero .drift__row.glass-row { width: 100%; grid-auto-columns: 40%; padding: 4px 24px 10px; }
+  .drift--hero { align-items: center; }
+  .drift--hero .drift__row.glass-row { align-items: center; }
+  .drift--hero .drift__row.glass-row {
+    justify-content: flex-start; width: 100%;
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 20px; padding: 0 20px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .drift--hero .drift__row.glass-row::-webkit-scrollbar { display: none; }
+  .drift--hero .glass { flex: 0 0 38%; scroll-snap-align: start; display: flex; flex-direction: column; justify-content: center; }
+  .drift--hero .glass__frame { max-height: 24vh; }
 }
 @media (max-width: 760px) {
-  .hero .logo3d { --w: 40vw; }
-  .drift--hero .drift__row.glass-row { grid-auto-columns: 52%; }
-}
-@media (max-height: 760px) and (min-width: 901px) {
-  .hero .logo3d { --w: clamp(80px, 14vh, 150px); }
-  .drift--hero .drift__row.glass-row { width: min(calc(var(--n, 5) * 190px), 1100px, calc(100% - 2 * var(--gutter))); }
+  .hero .logo3d { --w: clamp(80px, 26vw, 120px); }
+  .hero .logo3d__word { font-size: clamp(20px, 7vw, 30px); }
+  .drift--hero .glass { flex-basis: 42%; padding: 0 12px; }
 }
