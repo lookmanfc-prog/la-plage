@@ -82,7 +82,8 @@
 
   // Hero elements wait until the welcome wave has uncovered them
   let introDone = !window.laPlageIntro;
-  if (window.laPlageIntro) window.laPlageIntro.then(() => { introDone = true; });
+  // the opening screen is in view as soon as the intro ends, down to its bottom edge, so it all reveals then
+  if (window.laPlageIntro) window.laPlageIntro.then(() => { introDone = true; document.querySelectorAll('.hero [data-animate]').forEach((el) => el.classList.add('is-visible')); });
   const reveal = (el) => {
     if (!introDone && el.closest('.hero')) { window.laPlageIntro.then(() => reveal(el)); return; }
     el.classList.add('is-visible');

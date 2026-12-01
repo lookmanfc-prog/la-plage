@@ -1951,3 +1951,30 @@ body { background: #0B3A5C; }
 }
 
 .row[data-line="manta"] .row__name { font-family: "Playfair Display", var(--serif); font-style: italic; }
+
+/* One opening screen: a smaller logo and the tagline, then the featured pieces in glass on the water */
+.hero__content { padding-top: calc(var(--nav-h) + 1vh); padding-bottom: 4vh; }
+.hero .logo3d { --w: clamp(90px, min(11vw, 17vh), 200px); }
+.hero .logo3d__word { font-size: clamp(26px, 3.4vw, 56px); }
+.hero__label { margin-top: clamp(8px, 1.6vh, 18px); }
+.hero__title { margin-top: 6px; }
+.drift--hero { padding: clamp(16px, 3vh, 36px) 0 0; width: 100%; text-shadow: none; }
+.drift--hero .drift__row.glass-row { width: min(calc(var(--n, 5) * 230px), 1200px, calc(100% - 2 * var(--gutter))); padding-bottom: 0; }
+.drift--hero .glass__name { margin-top: calc(10px + 16%); }
+.hero .hero__cta { margin-top: clamp(14px, 2.4vh, 26px); }
+/* the veil melts into the page lower down, so the pieces stay on the water */
+.hero__veil { background:
+  radial-gradient(60% 40% at 50% 22%, rgba(4, 30, 52, .3), rgba(4, 30, 52, 0) 72%),
+  linear-gradient(180deg, rgba(4, 30, 52, .35) 0, rgba(4, 30, 52, 0) 160px),
+  linear-gradient(180deg, rgba(255, 255, 255, 0) calc(100% - 9vh), rgba(255, 255, 255, .55) calc(100% - 3vh), #fff 100%); }
+@media (max-width: 900px) {
+  .drift--hero .drift__row.glass-row { width: 100%; grid-auto-columns: 40%; padding: 4px 24px 10px; }
+}
+@media (max-width: 760px) {
+  .hero .logo3d { --w: 40vw; }
+  .drift--hero .drift__row.glass-row { grid-auto-columns: 52%; }
+}
+@media (max-height: 760px) and (min-width: 901px) {
+  .hero .logo3d { --w: clamp(80px, 14vh, 150px); }
+  .drift--hero .drift__row.glass-row { width: min(calc(var(--n, 5) * 190px), 1100px, calc(100% - 2 * var(--gutter))); }
+}
