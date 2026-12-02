@@ -10,15 +10,29 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --grass-a: #0f3a24;
-      --grass-b: #124428;
-      --deep: #081c12;
-      --chalk: rgba(255, 255, 255, 0.14);
-      --text: #f6f8f3;
-      --muted: #b9cbbd;
-      --kit: #ffe14d;
-      --kit-ink: #10200f;
-      --rule: rgba(246, 248, 243, 0.18);
+      /* Foreground */
+      --fg: #f6f8f3;
+      --fg-secondary: #b9cbbd;
+      /* Background: base, then the two mowing stripes, then light/shade washes */
+      --bg-base: #081c12;
+      --bg-stripe-a: #0f3a24;
+      --bg-stripe-b: #124428;
+      --bg-floodlight: rgb(255 255 255 / 0.10);
+      --bg-shade: rgb(0 0 0 / 0.55);
+      /* Border: chalk markings (subtle), dividers (default) */
+      --border-subtle: rgb(255 255 255 / 0.14);
+      --border-default: rgb(246 248 243 / 0.18);
+      /* Brand: kit yellow and what sits on it */
+      --brand: #ffe14d;
+      --brand-ink: #10200f;
+      --brand-glow: rgb(255 225 77 / 0.7);
+      --brand-glow-strong: rgb(255 225 77 / 0.9);
+      /* Ball */
+      --ball-shadow: rgb(0 0 0 / 0.45);
+      --trail: #ffffff;
+      /* Motion */
+      --ease-out: cubic-bezier(.2, .7, .2, 1);
+      --dur-micro: 160ms;
       --display: "Barlow Condensed", "Noto Sans JP", system-ui, sans-serif;
       --body: "Noto Sans JP", system-ui, -apple-system, "Hiragino Sans", sans-serif;
     }
@@ -26,8 +40,8 @@
     *, *::before, *::after { box-sizing: border-box; }
     html, body { margin: 0; }
     body {
-      background: var(--deep);
-      color: var(--text);
+      background: var(--bg-base);
+      color: var(--fg);
       font-family: var(--body);
       -webkit-font-smoothing: antialiased;
     }
@@ -43,9 +57,9 @@
       overflow: hidden;
       /* Mowed-grass stripes under a stadium-light vignette */
       background:
-        radial-gradient(90% 70% at 70% 0%, rgba(255, 255, 255, 0.10), transparent 60%),
-        radial-gradient(140% 100% at 50% 110%, rgba(0, 0, 0, 0.55), transparent 60%),
-        repeating-linear-gradient(90deg, var(--grass-a) 0 120px, var(--grass-b) 120px 240px);
+        radial-gradient(90% 70% at 70% 0%, var(--bg-floodlight), transparent 60%),
+        radial-gradient(140% 100% at 50% 110%, var(--bg-shade), transparent 60%),
+        repeating-linear-gradient(90deg, var(--bg-stripe-a) 0 120px, var(--bg-stripe-b) 120px 240px);
     }
 
     .hero__pitch, .hero__trail {
@@ -56,24 +70,12 @@
       pointer-events: none;
     }
     .hero__pitch { z-index: -2; }
-    .hero__pitch * { stroke: var(--chalk); fill: none; stroke-width: 2; vector-effect: non-scaling-stroke; }
+    .hero__pitch * { stroke: var(--border-subtle); fill: none; stroke-width: 2; vector-effect: non-scaling-stroke; }
+    .hero__pitch .spot { fill: var(--border-default); stroke: none; }
     .hero__trail { z-index: -1; }
 
     .hero__inner { position: relative; max-width: 1120px; width: 100%; margin: 0 auto; }
 
-    .hero__eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      margin: 0 0 24px;
-      font-family: var(--display);
-      font-weight: 600;
-      font-size: 14px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-    .hero__eyebrow::before { content: ""; width: 28px; height: 2px; background: var(--kit); }
 
     .hero__title {
       margin: 0;
@@ -93,7 +95,7 @@
       font-weight: 800;
       font-size: 1.9em;
       line-height: 0.9;
-      color: var(--kit);
+      color: var(--brand);
       margin-right: 0.06em;
       vertical-align: -0.04em;
     }
@@ -112,10 +114,10 @@
       margin: clamp(18px, 3vh, 30px) 0 0;
       font-size: clamp(15px, 1.5vw, 18px);
       line-height: 1.9;
-      color: var(--muted);
+      color: var(--fg-secondary);
     }
     .hero__lead .nb { display: inline-block; }
-    .hero__lead strong { color: var(--text); font-weight: 700; }
+    .hero__lead strong { color: var(--fg); font-weight: 700; }
 
     .hero__cta {
       display: inline-flex;
@@ -124,23 +126,23 @@
       margin-top: clamp(26px, 4vh, 40px);
       padding: 18px 28px;
       border-radius: 999px;
-      background: var(--kit);
-      color: var(--kit-ink);
+      background: var(--brand);
+      color: var(--brand-ink);
       font-weight: 700;
       font-size: 16px;
       text-decoration: none;
-      transition: transform 160ms ease, box-shadow 160ms ease;
-      box-shadow: 0 10px 30px -12px rgba(255, 225, 77, 0.7);
+      transition: transform var(--dur-micro) ease-out, box-shadow var(--dur-micro) ease-out;
+      box-shadow: 0 10px 30px -12px var(--brand-glow);
     }
-    .hero__cta:hover { transform: translateY(-2px); box-shadow: 0 16px 36px -12px rgba(255, 225, 77, 0.85); }
+    .hero__cta:hover { transform: translateY(-2px); box-shadow: 0 16px 36px -12px var(--brand-glow-strong); }
     .hero__cta:active { transform: translateY(0); }
-    .hero__cta:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
+    .hero__cta:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
     .hero__cta svg { width: 20px; height: 20px; flex: none; }
 
-    .hero__note { margin: 14px 0 0; font-size: 13px; color: var(--muted); }
+    .hero__note { margin: 14px 0 0; font-size: 13px; color: var(--fg-secondary); }
     .hero__note kbd {
       font: inherit;
-      color: var(--text);
+      color: var(--fg);
     }
 
     /* ---------- Stats ---------- */
@@ -150,10 +152,10 @@
       padding: 0;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      border-top: 1px solid var(--rule);
+      border-top: 1px solid var(--border-default);
     }
     .stats li { padding: 22px 20px 0 0; }
-    .stats li + li { padding-left: 20px; border-left: 1px solid var(--rule); }
+    .stats li + li { padding-left: 20px; border-left: 1px solid var(--border-default); }
     .stats__num {
       display: block;
       font-family: var(--display);
@@ -165,10 +167,10 @@
       font-size: 0.42em;
       font-weight: 600;
       letter-spacing: 0.08em;
-      color: var(--kit);
+      color: var(--brand);
       margin-left: 0.15em;
     }
-    .stats__label { display: block; margin-top: 10px; font-size: 14px; color: var(--muted); }
+    .stats__label { display: block; margin-top: 10px; font-size: 14px; color: var(--fg-secondary); }
 
     @media (max-width: 560px) {
       .stats { grid-template-columns: 1fr; }
@@ -179,7 +181,7 @@
         gap: 16px;
         padding: 16px 0;
         border-left: 0;
-        border-bottom: 1px solid var(--rule);
+        border-bottom: 1px solid var(--border-default);
       }
       .stats__label { margin-top: 0; text-align: right; }
       .hero__cta { width: 100%; justify-content: center; }
@@ -187,6 +189,7 @@
 
     /* ---------- Ball ---------- */
     .ball, .ball-shadow { position: absolute; left: 0; top: 0; will-change: transform; }
+    .hero:not(.has-ball) .ball, .hero:not(.has-ball) .ball-shadow { visibility: hidden; }
     .ball {
       z-index: 3;
       cursor: pointer;
@@ -197,16 +200,15 @@
       z-index: 2;
       pointer-events: none;
       border-radius: 50%;
-      background: radial-gradient(closest-side, rgba(0, 0, 0, 0.45), transparent);
+      background: radial-gradient(closest-side, var(--ball-shadow), transparent);
     }
 
     /* Text settles in as the ball travels; the headline "takes the hit" on landing */
     @media (prefers-reduced-motion: no-preference) {
-      .rise { opacity: 0; transform: translateY(18px); animation: rise 700ms cubic-bezier(.2,.7,.2,1) forwards; }
-      .rise:nth-child(2) { animation-delay: 120ms; }
-      .rise:nth-child(3) { animation-delay: 900ms; }
-      .rise:nth-child(4) { animation-delay: 1050ms; }
-      .rise:nth-child(5) { animation-delay: 1200ms; }
+      .rise { opacity: 0; transform: translateY(18px); animation: rise 700ms var(--ease-out) forwards; }
+      .rise:nth-child(2) { animation-delay: 900ms; }
+      .rise:nth-child(3) { animation-delay: 1050ms; }
+      .rise:nth-child(4) { animation-delay: 1200ms; }
       @keyframes rise { to { opacity: 1; transform: none; } }
         .num.thud { animation: thud 380ms cubic-bezier(.3,.7,.3,1); }
       @keyframes thud { 30% { transform: translateY(4px) scaleY(0.96); } }
@@ -219,15 +221,13 @@
       <rect x="40" y="40" width="1360" height="820" />
       <line x1="1100" y1="40" x2="1100" y2="860" />
       <circle cx="1100" cy="450" r="200" />
-      <circle cx="1100" cy="450" r="5" style="fill: rgba(255,255,255,.18)" />
+      <circle class="spot" cx="1100" cy="450" r="5" />
       <path d="M1400 300 H1310 V600 H1400" />
       <path d="M1310 380 A90 90 0 0 0 1310 520" />
     </svg>
     <canvas class="hero__trail" aria-hidden="true" data-trail></canvas>
 
     <div class="hero__inner">
-      <p class="hero__eyebrow rise">For J.League players · Europe bound</p>
-
       <h1 class="hero__title rise" id="hero-title" data-title>
         <span class="nb"><span class="num">9<span class="num__zero" data-slot>0</span></span>日で、</span><span class="nb">チームメイトと</span><span class="nb">日常会話が</span><span class="nb">できるまで。</span>
       </h1>
@@ -319,7 +319,6 @@
     const shadow = document.createElement('div');
     shadow.className = 'ball-shadow';
     hero.append(shadow, ball);
-    hero.classList.add('has-ball');
     const ctx = ball.getContext('2d');
     let img, D = 0, px = 0;
 
@@ -399,10 +398,11 @@
 
     /* ---------- Entrance: drop in, three bounces, roll home ---------- */
     const tctx = trail.getContext('2d');
+    const trailInk = getComputedStyle(hero).getPropertyValue('--trail').trim() || '#fff';
     let dots = [];
     const drawTrail = (fade) => {
       tctx.clearRect(0, 0, trail.width, trail.height);
-      tctx.fillStyle = `rgba(255,255,255,${0.35 * fade})`;
+      tctx.fillStyle = trailInk; tctx.globalAlpha = 0.35 * fade;
       for (const p of dots) { tctx.beginPath(); tctx.arc(p.x, p.y, 2, 0, 7); tctx.fill(); }
     };
 
@@ -502,8 +502,11 @@
     ball.addEventListener('pointerdown', juggle);
 
     /* ---------- Boot ---------- */
+    let booted = false;
     const boot = () => {
+      if (booted) return; booted = true;
       size(); measure();
+      hero.classList.add('has-ball');
       if (reduce) { place(home.x, home.y); draw(); return; }
       place(home.x, -D * 3);
       entrance().then(idle);
@@ -514,7 +517,10 @@
       rz = setTimeout(() => { size(); measure(); place(home.x, home.y); draw(); }, 120);
     });
     // Wait for the display font so the slot is measured at its final size
-    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(boot, 250));
+    const fontsIn = document.fonts
+      ? Promise.all([document.fonts.load('800 1em "Barlow Condensed"'), document.fonts.load('900 1em "Noto Sans JP"', '日')]).then(() => document.fonts.ready)
+      : Promise.resolve();
+    Promise.race([fontsIn, new Promise(res => setTimeout(res, 2500))]).catch(() => {}).then(() => setTimeout(boot, 120));
   })();
   </script>
 </body>
